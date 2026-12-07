@@ -1,0 +1,25 @@
+name: Kiểm tra danh mục
+
+on:
+  push:
+    branches: [main, dev, lab]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install jsonschema
+      - name: Kiểm tra index.json và file mẫu
+        run: |
+          python - <<'PY'
+          import json, jsonschema
+          schema = json.load(open("schema/index.schema.json", encoding="utf-8"))
+          for f in ["index.json", "examples/index.example.json"]:
+              jsonschema.validate(json.load(open(f, encoding="utf-8")), schema)
+              print("OK", f)
+          PY

@@ -1,0 +1,25 @@
+# Đặt file này ở gốc repo app. Penta Store đọc nó để biết app là gì và cài thế nào.
+
+[app]
+id      = "pentapen"
+name    = "PentaPen"
+type    = "app"              # app | system | suite | agent | model
+summary = "Vẽ và ghi chú tay"
+license = "GPL-3.0-or-later"
+
+[store]
+needs       = "none"         # none | github | huggingface
+min_pentaos = "0.1.0"
+permissions = ["files:documents"]
+
+# File nào trong GitHub Release là bản cho PentaOS. {version} được thay bằng số phiên bản của tag.
+[[release]]
+arch   = "x86_64"
+format = "flatpak"
+asset  = "PentaPen-{version}-x86_64.flatpak"
+
+# Chỉ dùng cho type = "suite": app cần gì và có module nào để bật tắt.
+# [requires]
+# runtime = ["postgres>=16", "redis"]
+# [modules]
+# ai_reply = { default = true }

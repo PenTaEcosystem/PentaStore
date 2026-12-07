@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Danh mục Penta Store",
+  "type": "object",
+  "required": ["schema", "updated", "apps"],
+  "properties": {
+    "schema": { "const": 1 },
+    "updated": { "type": "string", "format": "date-time" },
+    "apps": { "type": "array", "items": { "$ref": "#/$defs/app" } }
+  },
+  "$defs": {
+    "app": {
+      "type": "object",
+      "required": ["id", "name", "type", "repo", "license", "version", "needs", "downloads"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "name": { "type": "string" },
+        "type": { "enum": ["app", "system", "suite", "agent", "model"] },
+        "summary": { "type": "string" },
+        "repo": { "type": "string", "pattern": "^https://(github\\.com|huggingface\\.co)/" },
+        "license": { "type": "string" },
+        "version": { "type": "string" },
+        "needs": { "enum": ["none", "github", "huggingface"] },
+        "min_pentaos": { "type": "string" },
+        "permissions": { "type": "array", "items": { "type": "string" } },
+        "downloads": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["arch", "format", "url", "sha256"],
+            "properties": {
+              "arch": { "enum": ["x86_64", "aarch64", "any"] },
+              "format": { "enum": ["flatpak", "pacman", "compose", "agent", "hf-model"] },
+              "url": { "type": "string", "pattern": "^https://" },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

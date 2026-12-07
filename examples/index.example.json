@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "updated": "2026-12-07T00:00:00Z",
+  "apps": [
+    {
+      "id": "pentapen",
+      "name": "PentaPen",
+      "type": "app",
+      "summary": "Vẽ và ghi chú tay, phát triển tiếp từ Rnote",
+      "repo": "https://github.com/PenTaEcosystem/PentaPen",
+      "license": "GPL-3.0-or-later",
+      "version": "0.20.2",
+      "needs": "none",
+      "min_pentaos": "0.1.0",
+      "permissions": ["files:documents"],
+      "downloads": [
+        {
+          "arch": "x86_64",
+          "format": "flatpak",
+          "url": "https://github.com/PenTaEcosystem/PentaPen/releases/download/v0.20.2/PentaPen-0.20.2-x86_64.flatpak",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  ]
+}
