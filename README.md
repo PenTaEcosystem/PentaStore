@@ -47,7 +47,7 @@ Store chia app thành ba nhóm theo nguồn code:
 
 | Repo | Gồm | Loại | Tình trạng |
 |---|---|---|---|
-| [PentaBusiness](https://github.com/PenTaEcosystem/PentaBusiness) (private) | **ERPNext** + Frappe HR (kế toán, bán hàng, kho, nhân sự) · **Chatwoot** (hộp thư chăm sóc khách hàng) · **Mattermost** (chat nội bộ) · **Bridge** (bot AI nối Chatwoot với ERPNext, bot Telegram nội bộ, nhận cuộc gọi) · **CRM thoại** | `suite` | Đã đưa code lên. Đang chuyển từ bản chạy cho một công ty sang bộ dùng chung, xong sẽ mở public |
+| [PentaBusiness](https://github.com/PenTaEcosystem/PentaBusiness) | **ERPNext** + Frappe HR (kế toán, bán hàng, kho, nhân sự) · **Chatwoot** (hộp thư chăm sóc khách hàng) · **Mattermost** (chat nội bộ) · **Bridge** (bot AI nối Chatwoot với ERPNext, bot Telegram nội bộ, nhận cuộc gọi) · **CRM thoại** | `suite` | Đã mở public. Bộ dùng chung: tên, tài liệu AI và sản phẩm của từng công ty nằm trong cấu hình riêng, không nằm trong code. Đã có trong Store app; chưa vào `index.json` vì chưa có bản cài dựng sẵn (image trên GHCR và file compose) |
 
 Bộ dùng image chính thức của ERPNext, Chatwoot và Mattermost; repo chỉ chứa file compose, phần tùy biến và code riêng của PentaOS. Người dùng chọn thành phần nào cần (xem `penta.toml` của bộ).
 
