@@ -3,3 +3,10 @@
 *.pem
 __pycache__/
 .DS_Store
+
+# Rust build
+target/
+*.old.exe
+
+# Ứng dụng Store: repo riêng PenTaEcosystem/PentaStore-App
+app/
